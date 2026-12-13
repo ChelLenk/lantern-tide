@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a one-day fishing game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0a1626; height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  #wrap { width: min(100vw, calc(100vh * 16 / 9)); }
+  canvas { display: block; width: 100%; height: auto; border-radius: 10px;
+           box-shadow: 0 18px 60px rgba(0,0,0,.55); cursor: pointer; touch-action: none; }
+  #hint { color: #8fb3cc; text-align: center; font-size: 14px; padding: 8px 4px 0; }
+  #hint b { color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Lantern Tide fishing game"></canvas>
+  <div id="hint"><b>Hold</b> click / space to cast · click on the golden <b>!</b> to hook ·
+    <b>hold</b> to reel, <b>release</b> on the surge · <b>1/2/3</b> spots · <b>B</b> shop · <b>H</b> help</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
