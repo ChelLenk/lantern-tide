@@ -31,7 +31,7 @@ export function attachInput(canvas, state, actions) {
     wakeAudio();
     const key = event.key.toLowerCase();
     if (key === " " || key === "enter") { event.preventDefault(); actions.press(state.mouse || { x: 760, y: 300 }); }
-    else if (key === "1" || key === "2" || key === "3") actions.button(`spot-${Number(key) - 1}`);
+    else if (key === "1" || key === "2" || key === "3" || key === "4") actions.button(`spot-${Number(key) - 1}`);
     else if (key === "b") actions.button("shop");
     else if (key === "h") actions.button("help");
     else if (key === "escape") actions.escape();

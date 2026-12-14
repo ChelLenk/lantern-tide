@@ -3,7 +3,7 @@
 
 import { DAY, GEAR, RARITY_COLOR, RARITY_LABEL, SPECIES, SPOTS, VIEW } from "./config.js";
 import { drawAngler, drawBackdrop, drawFish, roundedRect } from "./fish-art.js";
-import { bestCatch, gearTier, speciesById, spotOf, timeOf } from "./world.js";
+import { bestCatch, gearTier, speciesById, spotOf, timeOf, weatherOf } from "./world.js";
 
 const FONT = "'Trebuchet MS','Segoe UI',system-ui,sans-serif";
 
@@ -181,8 +181,9 @@ function drawTopBar(ctx, state, time, spot) {
   panel(ctx, 14, 12, 1252, 58, "rgba(8,20,36,.82)");
   text(ctx, "🏮 LANTERN TIDE", 34, 42, 29, "#ffd166", "left", 900);
   const shortTime = { dawn: "Dawn", noon: "Midday", dusk: "Dusk", night: "Night" }[time.id];
-  const shortSpot = { reeds: "Reeds", deep: "Lantern Deep", rocks: "Rocks" }[spot.id];
-  text(ctx, `${shortTime} · ${shortSpot}`, 322, 42, 20, "#cfe6f5", "left", 700);
+  const shortSpot = { reeds: "Reeds", deep: "Deep", rocks: "Rocks", pier: "Pier" }[spot.id];
+  const weather = weatherOf(state);
+  text(ctx, `${shortTime} · ${shortSpot} · ${weather.icon} ${weather.label}`, 322, 42, 19, "#cfe6f5", "left", 700);
   const stats = [
     [`🐟 ${state.catchCount} caught`, "#a8e6a1"],
     [`🪙 ${state.coins}`, "#ffd166"],
@@ -208,7 +209,7 @@ function drawLogPanel(ctx, state) {
   text(ctx, `${Object.keys(state.discovered).length}/${SPECIES.length} species`, x + w - 14, y + 26, 17, "#cfe6f5", "right", 700);
   // Species dots: filled = discovered, coloured by rarity.
   SPECIES.forEach((sp, i) => {
-    const dx = x + 22 + (i % 6) * 38, dy = y + 58 + Math.floor(i / 6) * 26;
+    const dx = x + 24 + (i % 8) * 31, dy = y + 58 + Math.floor(i / 8) * 26;
     ctx.fillStyle = state.discovered[sp.id] ? RARITY_COLOR[sp.rarity] : "rgba(255,255,255,.16)";
     ctx.beginPath(); ctx.ellipse(dx, dy, 13, 6.4, 0, 0, 6.29); ctx.fill();
     ctx.beginPath();
@@ -244,14 +245,14 @@ function button(ctx, state, id, x, y, w, h, label, active, sub = "") {
 }
 
 function drawSpotTabs(ctx, state) {
-  const subs = ["quick bites, bright fish", "slow, heavy deep fish", "rare fish, hard fights"];
+  const subs = ["quick bites, bright fish", "slow, heavy deep fish", "rare fish, hard fights", "harbour giants, gulls"];
   SPOTS.forEach((spot, i) => {
-    button(ctx, state, `spot-${i}`, 18 + i * 218, 640, 206, 62,
+    button(ctx, state, `spot-${i}`, 14 + i * 206, 640, 196, 62,
       `${spot.key} · ${spot.name}`, i === state.spotIndex, subs[i]);
   });
-  button(ctx, state, "shop", 690, 640, 176, 62, "🛒 SHOP (B)", state.phase === "shop",
+  button(ctx, state, "shop", 842, 640, 176, 62, "🛒 SHOP (B)", state.phase === "shop",
     "rod · line · lure");
-  button(ctx, state, "help", 880, 640, 150, 62, state.showHelp ? "✕ HELP" : "? HELP (H)", !!state.showHelp);
+  button(ctx, state, "help", 1030, 640, 150, 62, state.showHelp ? "✕ HELP" : "? HELP (H)", !!state.showHelp);
   if (state.showHelp) drawHelp(ctx);
 }
 
@@ -264,8 +265,8 @@ function drawHelp(ctx) {
     "3 · HOOK — click / SPACE inside the bite window. Too early spooks it.",
     "4 · FIGHT — HOLD to reel, RELEASE when the fish surges (red). Watch its lean:",
     "     it runs the way it leans, and surging against a held line snaps it.",
-    "5 · SPOTS & TIME — keys 1/2/3 move; the clock turns every 5 casts.",
-    "     Reed fish bite at dawn, lantern eels only at night, the Tide King at first light.",
+    "5 · SPOTS, TIME & WEATHER — keys 1/2/3/4 move; clock and weather turn every 5 casts.",
+    "     Rain and mist wake rare fish; a breeze speeds bites. 16 species to log.",
     "6 · SHOP (B) — spend coins on rod reach, line strength and a rarer-fish lure.",
     "",
     `Goal: land ${DAY.goalCoins}🪙 worth of fish in ${DAY.casts} casts before lantern night ends.`,

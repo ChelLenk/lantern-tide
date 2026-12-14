@@ -26,6 +26,21 @@ export const SPOTS = [
     blurb: "Broken rock and moonlight. Rare fish, hard fights.",
     biteRate: 0.95, sizeBias: 1.1, rarityBias: 1.6,
   },
+  {
+    id: "pier", name: "Gullmarket Pier", key: "4", depth: "harbour", tint: "#8f6a3a",
+    blurb: "Crates, gulls and harbour giants under the market lanterns.",
+    biteRate: 1.05, sizeBias: 1.25, rarityBias: 1.35,
+  },
+];
+
+// Weather turns with the clock (every five casts) and changes the fishing:
+// rain wakes the rare fish, a breeze speeds bites, mist slows everything
+// but the deep notices you.
+export const WEATHERS = [
+  { id: "clear", label: "Clear", icon: "☀", bite: 1.0, rare: 1.0, note: "honest water" },
+  { id: "breeze", label: "Breeze", icon: "🍃", bite: 1.3, rare: 1.05, note: "faster bites" },
+  { id: "rain", label: "Rain", icon: "🌧", bite: 1.1, rare: 1.45, note: "rare fish wake" },
+  { id: "mist", label: "Mist", icon: "🌫", bite: 0.8, rare: 1.3, note: "slow, but the deep stirs" },
 ];
 
 // rarity: 1 common .. 5 legendary. fight: stamina/pull. spots/times gate where it bites.
@@ -42,6 +57,10 @@ export const SPECIES = [
   { id: "moonfish", name: "Moonfall Opah", rarity: 4, kg: [2.5, 7], coins: 135, fight: 1.55, body: "#8e6cc8", fin: "#5b3f99", belly: "#e9ddff", pattern: "moon", spots: ["rocks"], times: ["night", "dusk"] },
   { id: "king", name: "Tide King Salmon", rarity: 5, kg: [5, 13], coins: 220, fight: 2.1, body: "#d95d5d", fin: "#8f2f35", belly: "#ffe3d3", pattern: "crown", spots: ["rocks", "deep"], times: ["dawn"] },
   { id: "ghost", name: "Ghost of the Ninth Lantern", rarity: 5, kg: [3, 9], coins: 300, fight: 2.3, body: "#eef6ff", fin: "#a8c8ec", belly: "#ffffff", pattern: "glow", spots: ["deep", "rocks"], times: ["night"] },
+  { id: "mackerel", name: "Gullmarket Mackerel", rarity: 1, kg: [0.3, 1.4], coins: 14, fight: 0.55, body: "#3f8f7a", fin: "#256b58", belly: "#e8f5ee", pattern: "bars", spots: ["pier", "reeds"], times: ["dawn", "noon", "dusk"] },
+  { id: "snapper", name: "Cinder Snapper", rarity: 2, kg: [0.9, 3.2], coins: 38, fight: 1.05, body: "#d96a4a", fin: "#9c3f24", belly: "#ffe3d3", pattern: "spots", spots: ["pier", "rocks"], times: ["noon", "dusk"] },
+  { id: "ray", name: "Veil Ray", rarity: 4, kg: [3.5, 10], coins: 150, fight: 1.8, body: "#4a5a9c", fin: "#2c3866", belly: "#d8e2ff", pattern: "moon", spots: ["pier", "deep"], times: ["night", "dusk"] },
+  { id: "marlin", name: "Aurora Marlin", rarity: 5, kg: [6, 16], coins: 340, fight: 2.5, body: "#2e7ab8", fin: "#7ad0e8", belly: "#eaf7ff", pattern: "crown", spots: ["pier", "rocks"], times: ["dawn"] },
 ];
 
 export const RARITY_LABEL = ["", "common", "uncommon", "rare", "epic", "legendary"];

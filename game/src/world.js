@@ -1,6 +1,6 @@
 // Lantern Tide — the day's state and the rules that pick what bites.
 
-import { DAY, GEAR, SPECIES, SPOTS, TIMES } from "./config.js";
+import { DAY, GEAR, SPECIES, SPOTS, TIMES, WEATHERS } from "./config.js";
 
 // Small seeded RNG so screenshot scenes and playtests are reproducible.
 export function makeRng(seed = 1) {
@@ -44,6 +44,10 @@ export function newDay(seed = 1) {
 export const spotOf = (state) => SPOTS[state.spotIndex];
 // The clock turns one step every five casts: dawn -> midday -> dusk -> lantern night.
 export const timeOf = (state) => TIMES[Math.min(TIMES.length - 1, Math.floor(state.castNumber / 5))];
+// Weather turns on the same five-cast clock, offset by the day's seed so
+// no two days fish the same: clear, breeze, rain, mist.
+export const weatherOf = (state) =>
+  WEATHERS[(Math.floor(state.castNumber / 5) + (state.seed % WEATHERS.length)) % WEATHERS.length];
 export const gearTier = (state, track) => GEAR[track].tiers[state.gear[track]];
 
 export function say(state, text, kind = "info") {
@@ -64,6 +68,7 @@ export function biteTable(state) {
     weight *= inTime ? 1 : 0.12;                       // off-hours fish still exist, rarely
     weight *= Math.pow(lure.rare, sp.rarity - 1);      // a better lure pulls rarer fish up
     weight *= Math.pow(spot.rarityBias, sp.rarity - 1);
+    weight *= Math.pow(weatherOf(state).rare, sp.rarity - 1); // rain/mist wake the rare fish
     rows.push({ sp, weight });
   }
   return rows;
@@ -94,7 +99,7 @@ export function rollHookedFish(state, castDistance01) {
 export function secondsToBite(state, castDistance01) {
   const spot = spotOf(state);
   const lure = gearTier(state, "lure");
-  const base = 5.2 / (spot.biteRate * lure.bite);
+  const base = 5.2 / (spot.biteRate * lure.bite * weatherOf(state).bite);
   return Math.max(1.4, base * (0.55 + state.rng() * 0.9) * (1.12 - castDistance01 * 0.25));
 }
 
