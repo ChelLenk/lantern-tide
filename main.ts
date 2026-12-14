@@ -1,6 +1,6 @@
 // Lantern Tide — hand-in program (Node 22, standard library only).
 // The game is game/: a static canvas fishing game (cast, bite, hook, reel-fight,
-// three spots, a turning clock, a gear shop and a species log) that plays offline
+// four spots, weather, a turning clock, a gear shop and a species log) that plays offline
 // in a desktop browser. This program copies game/ and screenshots/ to /output and
 // writes /output/dossier.json with the vendored make.fun library, unchanged.
 // Locally:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
